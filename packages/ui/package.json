@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "main": "./index.ts",
   "types": "./index.ts",
+  "dependencies": {
+    "@cf-rag-kit/types": "workspace:*",
+    "@cf-rag-kit/api-client": "workspace:*"
+  },
   "peerDependencies": {
     "react": ">=18",
     "react-dom": ">=18",
@@ -11,6 +15,7 @@
   },
   "devDependencies": {
     "@types/react": "^19",
+    "@types/react-dom": "^19",
     "typescript": "^5.9.0"
   }
 }
