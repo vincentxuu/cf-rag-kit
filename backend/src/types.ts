@@ -137,6 +137,18 @@ export interface AIAskResponse {
   degraded_stages?: string[]
 }
 
+export interface AISearchRequest {
+  query: string
+  type?: string                // document type filter — configure per project
+  limit?: number
+  filters?: {
+    collection_id?: string
+    category?: string
+    score_min?: number
+    score_max?: number
+  }
+}
+
 export interface AIFeedbackRequest {
   query_id: string
   score: 1 | 2 | 3 | 4 | 5
