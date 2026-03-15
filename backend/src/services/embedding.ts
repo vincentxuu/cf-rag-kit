@@ -24,7 +24,7 @@ export class EmbeddingService {
     return { gateway: { id: this.env.AI_GATEWAY_SLUG } };
   }
 
-  // Embed a single text string
+  // Embed a single text string into a vector
   async embed(text: string): Promise<number[]> {
     if (!text || text.trim().length === 0) {
       throw new Error('Embedding input text cannot be empty');
@@ -32,37 +32,56 @@ export class EmbeddingService {
 
     const model = await this.getModel();
 
-    const response = (await this.env.AI.run(
-      model as Parameters<typeof this.env.AI.run>[0],
-      { text: [text.trim()] },
-      this.gatewayOptions()
-    )) as EmbeddingResponse;
-
-    if (!response?.data?.[0]) {
-      throw new Error('Embedding response is empty or invalid');
-    }
-    return response.data[0];
-  }
-
-  // Embed a batch of texts (chunked to avoid payload limits)
-  async embedBatch(texts: string[]): Promise<number[][]> {
-    if (texts.length === 0) return [];
-
-    const model = await this.getModel();
-    const results: number[][] = [];
-
-    for (let i = 0; i < texts.length; i += BATCH_SIZE) {
-      const batch = texts.slice(i, i + BATCH_SIZE).map((t) => t.trim()).filter(Boolean);
-      if (batch.length === 0) continue;
-
+    try {
       const response = (await this.env.AI.run(
         model as Parameters<typeof this.env.AI.run>[0],
-        { text: batch },
+        { text: [text.trim()] },
         this.gatewayOptions()
       )) as EmbeddingResponse;
 
-      if (response?.data) {
+      if (!response?.data?.[0]) {
+        throw new Error('Invalid embedding response from Workers AI');
+      }
+
+      return response.data[0];
+    } catch (error) {
+      if (error instanceof Error && error.message.includes('cannot be empty')) {
+        throw error;
+      }
+      throw new Error(
+        `Workers AI embedding failed: ${error instanceof Error ? error.message : String(error)}`
+      );
+    }
+  }
+
+  // Embed a batch of texts; automatically chunked (up to 100 per batch)
+  async embedBatch(texts: string[]): Promise<number[][]> {
+    if (texts.length === 0) return [];
+
+    const results: number[][] = [];
+
+    for (let i = 0; i < texts.length; i += BATCH_SIZE) {
+      const batch = texts.slice(i, i + BATCH_SIZE).map((t) => t.trim());
+
+      try {
+        const model = await this.getModel();
+        const response = (await this.env.AI.run(
+          model as Parameters<typeof this.env.AI.run>[0],
+          { text: batch },
+          this.gatewayOptions()
+        )) as EmbeddingResponse;
+
+        if (!response?.data) {
+          throw new Error('Invalid batch embedding response from Workers AI');
+        }
+
         results.push(...response.data);
+      } catch (error) {
+        console.error(`Embedding batch [${i}–${i + batch.length - 1}] failed:`, error);
+        // On batch failure, push empty placeholder vectors so subsequent batches continue
+        for (let j = 0; j < batch.length; j++) {
+          results.push([]);
+        }
       }
     }
 
