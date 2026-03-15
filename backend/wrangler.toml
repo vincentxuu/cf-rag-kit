@@ -1,0 +1,28 @@
+name = "cf-rag-kit-api"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+ENVIRONMENT = "development"
+JWT_ISSUER = "cf-rag-kit"
+# AI_GATEWAY_SLUG = ""  # Optional: set to route AI traffic through Cloudflare AI Gateway
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cf-rag-kit-db"
+database_id = "REPLACE_WITH_YOUR_D1_ID"
+
+[[kv_namespaces]]
+binding = "CACHE"
+id = "REPLACE_WITH_YOUR_KV_ID"
+
+[[vectorize]]
+binding = "VECTORIZE"
+index_name = "cf-rag-kit-index"
+
+[ai]
+binding = "AI"
+
+# Set secrets via CLI (not in this file):
+# wrangler secret put JWT_SECRET
