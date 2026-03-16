@@ -1,0 +1,452 @@
+[
+  {
+    "id": "doc-001",
+    "title": "What is Cloudflare Workers?",
+    "content": "Cloudflare Workers is a serverless execution environment that allows you to create entirely new applications or augment existing ones without configuring or maintaining infrastructure. Workers run on Cloudflare's global network in over 300 cities, ensuring low latency for users worldwide. Code executes within milliseconds of most of the world's Internet users.",
+    "category": "workers-basics",
+    "tags": ["workers", "serverless", "cloudflare", "introduction"],
+    "popularity_score": 98,
+    "url": "https://developers.cloudflare.com/workers/"
+  },
+  {
+    "id": "doc-002",
+    "title": "Cloudflare Workers Routing and URL Matching",
+    "content": "Workers can be configured to trigger on specific URL patterns using routes. Routes use glob-style matching (e.g., `example.com/*`) and can be set per-zone or as part of a Worker's configuration. You can also use `wrangler.toml` to define multiple routes for a single Worker deployment.",
+    "category": "workers-basics",
+    "tags": ["workers", "routing", "url-matching", "wrangler"],
+    "popularity_score": 82,
+    "url": "https://developers.cloudflare.com/workers/configuration/routing/"
+  },
+  {
+    "id": "doc-003",
+    "title": "The Fetch Handler in Cloudflare Workers",
+    "content": "The `fetch` handler is the entry point for HTTP requests in a Worker. It receives a `Request` object and must return a `Response`. Workers support the standard Web APIs including `Request`, `Response`, `Headers`, `URL`, and `fetch()` for making outbound requests. The handler can be `async` and supports streaming responses.",
+    "category": "workers-basics",
+    "tags": ["workers", "fetch-handler", "request", "response"],
+    "popularity_score": 95,
+    "url": "https://developers.cloudflare.com/workers/runtime-apis/handlers/fetch/"
+  },
+  {
+    "id": "doc-004",
+    "title": "Environment Variables and Secrets in Workers",
+    "content": "Workers support environment variables defined in `wrangler.toml` under `[vars]` and secrets stored encrypted via `wrangler secret put`. Both are accessible on the `env` object passed to the fetch handler. Secrets are never logged or exposed in plain text, making them suitable for API keys and credentials.",
+    "category": "workers-basics",
+    "tags": ["workers", "environment-variables", "secrets", "wrangler"],
+    "popularity_score": 88,
+    "url": "https://developers.cloudflare.com/workers/configuration/environment-variables/"
+  },
+  {
+    "id": "doc-005",
+    "title": "Cloudflare Workers Limits and Quotas",
+    "content": "Workers on the Free plan have a 10ms CPU time limit per request, while the Paid plan allows up to 30 seconds of CPU time. Each Worker script can be up to 10 MB compressed. There is a limit of 1,000 subrequests per invocation and a maximum request body size of 100 MB.",
+    "category": "workers-basics",
+    "tags": ["workers", "limits", "quotas", "cpu-time"],
+    "popularity_score": 79,
+    "url": "https://developers.cloudflare.com/workers/platform/limits/"
+  },
+  {
+    "id": "doc-006",
+    "title": "Workers Modules and ES Modules Syntax",
+    "content": "Cloudflare Workers support the ES Modules format (`export default { fetch() {} }`) in addition to the legacy Service Worker syntax. ES Modules enable tree-shaking, cleaner imports, and support for Durable Objects. The module format is specified via `format = 'esm'` in `wrangler.toml`.",
+    "category": "workers-basics",
+    "tags": ["workers", "es-modules", "modules", "esm"],
+    "popularity_score": 75,
+    "url": "https://developers.cloudflare.com/workers/reference/migrate-to-module-workers/"
+  },
+  {
+    "id": "doc-007",
+    "title": "Workers Scheduled Events (Cron Triggers)",
+    "content": "Workers can be invoked on a schedule using Cron Triggers, defined in `wrangler.toml` under `[triggers]`. The scheduled handler receives a `ScheduledEvent` with the scheduled time. Cron expressions follow the standard 5-field format. Cron jobs are useful for data sync, cache warming, and periodic cleanup tasks.",
+    "category": "workers-basics",
+    "tags": ["workers", "cron", "scheduled-events", "triggers"],
+    "popularity_score": 72,
+    "url": "https://developers.cloudflare.com/workers/configuration/cron-triggers/"
+  },
+  {
+    "id": "doc-008",
+    "title": "Deploying Workers with Wrangler CLI",
+    "content": "Wrangler is the official CLI for developing and deploying Cloudflare Workers. Use `wrangler dev` for local development with live reload, and `wrangler deploy` to publish to Cloudflare's network. Wrangler handles bundling, minification, and uploading your Worker script along with its configuration.",
+    "category": "workers-basics",
+    "tags": ["workers", "wrangler", "deploy", "cli"],
+    "popularity_score": 91,
+    "url": "https://developers.cloudflare.com/workers/wrangler/"
+  },
+  {
+    "id": "doc-009",
+    "title": "Workers KV Binding and Local Development",
+    "content": "In local development with `wrangler dev`, KV namespaces are simulated using a local SQLite database. You bind KV namespaces in `wrangler.toml` under `[[kv_namespaces]]` with `id` and `binding` fields. The `--local` flag in wrangler commands targets the local simulation rather than remote KV.",
+    "category": "workers-basics",
+    "tags": ["workers", "kv", "local-development", "wrangler"],
+    "popularity_score": 68,
+    "url": "https://developers.cloudflare.com/workers/wrangler/commands/#dev"
+  },
+  {
+    "id": "doc-010",
+    "title": "Workers Context and waitUntil",
+    "content": "`ctx.waitUntil()` allows a Worker to continue processing after a response has been sent to the client. This is useful for non-blocking background tasks like logging, cache writes, or analytics. The runtime keeps the Worker alive until all promises passed to `waitUntil` are settled.",
+    "category": "workers-basics",
+    "tags": ["workers", "context", "waitUntil", "background-tasks"],
+    "popularity_score": 77,
+    "url": "https://developers.cloudflare.com/workers/runtime-apis/context/"
+  },
+  {
+    "id": "doc-011",
+    "title": "What is Cloudflare D1?",
+    "content": "Cloudflare D1 is a serverless SQL database built on SQLite, designed to work natively with Cloudflare Workers. D1 enables globally distributed, low-latency data access with a familiar SQL interface. It supports standard SQLite syntax including transactions, indexes, triggers, and full-text search.",
+    "category": "d1-sqlite",
+    "tags": ["d1", "sqlite", "database", "serverless"],
+    "popularity_score": 94,
+    "url": "https://developers.cloudflare.com/d1/"
+  },
+  {
+    "id": "doc-012",
+    "title": "Creating a D1 Database",
+    "content": "Create a new D1 database with `wrangler d1 create <database-name>`. The command returns a database ID that you add to your `wrangler.toml` under `[[d1_databases]]`. You can create multiple databases per account, and each database is isolated with its own storage.",
+    "category": "d1-sqlite",
+    "tags": ["d1", "create-database", "wrangler", "setup"],
+    "popularity_score": 88,
+    "url": "https://developers.cloudflare.com/d1/get-started/"
+  },
+  {
+    "id": "doc-013",
+    "title": "Running SQL Queries in D1",
+    "content": "Use `env.DB.prepare()` to create a prepared statement and `.all()`, `.first()`, or `.run()` to execute it. Prepared statements use `?` placeholders to safely bind parameters. `.all()` returns all rows, `.first()` returns the first row, and `.run()` is for mutations (INSERT, UPDATE, DELETE).",
+    "category": "d1-sqlite",
+    "tags": ["d1", "sql", "queries", "prepared-statements"],
+    "popularity_score": 92,
+    "url": "https://developers.cloudflare.com/d1/worker-api/"
+  },
+  {
+    "id": "doc-014",
+    "title": "D1 Database Migrations",
+    "content": "D1 supports schema migrations via SQL files in a migrations directory. Run `wrangler d1 migrations apply <database-name>` to apply pending migrations. Each migration file is numbered sequentially (e.g., `0001_create_users.sql`) and tracked in a `d1_migrations` table so migrations are never applied twice.",
+    "category": "d1-sqlite",
+    "tags": ["d1", "migrations", "schema", "wrangler"],
+    "popularity_score": 85,
+    "url": "https://developers.cloudflare.com/d1/reference/migrations/"
+  },
+  {
+    "id": "doc-015",
+    "title": "D1 Bindings in wrangler.toml",
+    "content": "D1 databases are bound to Workers via the `[[d1_databases]]` section in `wrangler.toml`, specifying `binding`, `database_name`, and `database_id`. The binding name determines how you access it in code (e.g., `env.DB`). Local databases are stored in `.wrangler/state/v3/d1/` during development.",
+    "category": "d1-sqlite",
+    "tags": ["d1", "bindings", "wrangler.toml", "configuration"],
+    "popularity_score": 80,
+    "url": "https://developers.cloudflare.com/d1/configuration/"
+  },
+  {
+    "id": "doc-016",
+    "title": "D1 REST API for Remote Access",
+    "content": "D1 provides a REST API for querying databases outside of Workers, useful for local tooling, admin scripts, and CI/CD pipelines. Requests are authenticated with a Cloudflare API token. The API endpoint is `https://api.cloudflare.com/client/v4/accounts/{account_id}/d1/database/{database_id}/query`.",
+    "category": "d1-sqlite",
+    "tags": ["d1", "rest-api", "remote-access", "api-token"],
+    "popularity_score": 65,
+    "url": "https://developers.cloudflare.com/d1/reference/rest-api/"
+  },
+  {
+    "id": "doc-017",
+    "title": "D1 Batch Operations",
+    "content": "D1 supports batching multiple SQL statements in a single round-trip using `env.DB.batch([stmt1, stmt2])`. All statements in a batch are executed atomically — if one fails, the entire batch is rolled back. Batching reduces latency by minimizing the number of network requests to the database.",
+    "category": "d1-sqlite",
+    "tags": ["d1", "batch", "transactions", "performance"],
+    "popularity_score": 78,
+    "url": "https://developers.cloudflare.com/d1/worker-api/#dbbatch"
+  },
+  {
+    "id": "doc-018",
+    "title": "D1 Time Travel and Point-in-Time Recovery",
+    "content": "D1's Time Travel feature allows you to restore a database to any point within the last 30 days using `wrangler d1 time-travel restore`. Bookmarks can be created at specific moments for reliable recovery targets. This makes D1 suitable for production workloads requiring data durability guarantees.",
+    "category": "d1-sqlite",
+    "tags": ["d1", "time-travel", "backup", "recovery"],
+    "popularity_score": 60,
+    "url": "https://developers.cloudflare.com/d1/reference/time-travel/"
+  },
+  {
+    "id": "doc-019",
+    "title": "D1 Full-Text Search with SQLite FTS5",
+    "content": "D1 supports SQLite's FTS5 extension for full-text search. Create a virtual FTS5 table with `CREATE VIRTUAL TABLE docs_fts USING fts5(content)` and populate it with your document content. Search using `SELECT * FROM docs_fts WHERE docs_fts MATCH 'query'` with relevance ranking via `rank`.",
+    "category": "d1-sqlite",
+    "tags": ["d1", "fts5", "full-text-search", "sqlite"],
+    "popularity_score": 70,
+    "url": "https://developers.cloudflare.com/d1/reference/query-your-database/"
+  },
+  {
+    "id": "doc-020",
+    "title": "D1 Local Development and Testing",
+    "content": "During local development, `wrangler dev` creates a local SQLite file to simulate D1. Use `wrangler d1 execute <db> --local --command='...'` to run queries against the local database. Local state is stored in `.wrangler/state/` and is separate from your remote production database.",
+    "category": "d1-sqlite",
+    "tags": ["d1", "local-development", "testing", "wrangler"],
+    "popularity_score": 82,
+    "url": "https://developers.cloudflare.com/d1/get-started/#run-a-query-against-your-d1-database"
+  },
+  {
+    "id": "doc-021",
+    "title": "What is Cloudflare KV?",
+    "content": "Cloudflare Workers KV is a global, eventually-consistent key-value data store designed for high-read, low-write workloads. KV stores data in Cloudflare's distributed network and replicates it globally, making reads extremely fast regardless of the user's location. It is ideal for configuration data, session tokens, and cached responses.",
+    "category": "cloudflare-kv",
+    "tags": ["kv", "key-value", "storage", "global"],
+    "popularity_score": 90,
+    "url": "https://developers.cloudflare.com/kv/"
+  },
+  {
+    "id": "doc-022",
+    "title": "KV Read and Write Patterns",
+    "content": "Write to KV with `env.KV.put(key, value)` and read with `env.KV.get(key)`. Values can be strings, `ReadableStream`, or `ArrayBuffer`. For JSON data, use `env.KV.get(key, { type: 'json' })` to automatically parse the response. KV values can be up to 25 MB.",
+    "category": "cloudflare-kv",
+    "tags": ["kv", "read", "write", "api"],
+    "popularity_score": 87,
+    "url": "https://developers.cloudflare.com/kv/api/"
+  },
+  {
+    "id": "doc-023",
+    "title": "KV Time-to-Live (TTL) and Expiration",
+    "content": "KV entries can be set to expire automatically by passing `expirationTtl` (seconds from now) or `expiration` (Unix timestamp) in the `put` options. Expired keys are automatically deleted and will return `null` on reads. TTL is useful for caching API responses, session data, and rate limit counters.",
+    "category": "cloudflare-kv",
+    "tags": ["kv", "ttl", "expiration", "caching"],
+    "popularity_score": 83,
+    "url": "https://developers.cloudflare.com/kv/api/#expiring-keys"
+  },
+  {
+    "id": "doc-024",
+    "title": "KV Namespaces and Organization",
+    "content": "KV namespaces are logical containers for related key-value pairs. Create a namespace with `wrangler kv namespace create <name>`. Each namespace has a unique ID and can be bound to multiple Workers. Namespaces isolate data, so keys in one namespace don't conflict with keys in another.",
+    "category": "cloudflare-kv",
+    "tags": ["kv", "namespaces", "organization", "isolation"],
+    "popularity_score": 76,
+    "url": "https://developers.cloudflare.com/kv/get-started/"
+  },
+  {
+    "id": "doc-025",
+    "title": "KV Bindings Configuration",
+    "content": "Bind KV namespaces to Workers in `wrangler.toml` under `[[kv_namespaces]]` with `binding` and `id` fields. Access the namespace in code via `env.<BINDING_NAME>`. For local development, wrangler automatically creates a local KV simulation — no separate setup is required.",
+    "category": "cloudflare-kv",
+    "tags": ["kv", "bindings", "wrangler.toml", "configuration"],
+    "popularity_score": 79,
+    "url": "https://developers.cloudflare.com/kv/reference/kv-bindings/"
+  },
+  {
+    "id": "doc-026",
+    "title": "KV List and Pagination",
+    "content": "List all keys in a namespace with `env.KV.list()`, which returns up to 1,000 keys per call. Use the `cursor` field in the response for pagination, and filter by prefix with `{ prefix: 'user:' }`. Listed keys include their expiration timestamps and any metadata stored alongside the value.",
+    "category": "cloudflare-kv",
+    "tags": ["kv", "list", "pagination", "keys"],
+    "popularity_score": 65,
+    "url": "https://developers.cloudflare.com/kv/api/#list-keys"
+  },
+  {
+    "id": "doc-027",
+    "title": "KV Metadata",
+    "content": "KV allows storing small amounts of structured metadata (up to 1,024 bytes) alongside each key-value pair. Metadata is returned in list operations without fetching the full value, making it efficient for storing counts, timestamps, or content-type information. Pass `{ metadata: { ... } }` in the `put` options.",
+    "category": "cloudflare-kv",
+    "tags": ["kv", "metadata", "structured-data"],
+    "popularity_score": 62,
+    "url": "https://developers.cloudflare.com/kv/api/#metadata"
+  },
+  {
+    "id": "doc-028",
+    "title": "KV Consistency Model",
+    "content": "KV follows an eventually-consistent model — writes propagate globally within ~60 seconds. Reads from the same location as a write may see the old value briefly. For strongly-consistent storage, use Durable Objects instead. KV is optimized for scenarios where occasional stale reads are acceptable in exchange for global low-latency reads.",
+    "category": "cloudflare-kv",
+    "tags": ["kv", "consistency", "eventual-consistency", "durable-objects"],
+    "popularity_score": 71,
+    "url": "https://developers.cloudflare.com/kv/reference/how-kv-works/"
+  },
+  {
+    "id": "doc-029",
+    "title": "KV Rate Limits and Pricing",
+    "content": "KV operations are billed per read, write, delete, and list. The Free plan includes 100,000 reads and 1,000 writes per day. The Paid plan provides 10 million reads and 1 million writes per month, with additional operations billed at low per-operation rates. Each KV namespace can store up to 1 billion keys.",
+    "category": "cloudflare-kv",
+    "tags": ["kv", "pricing", "limits", "free-plan"],
+    "popularity_score": 70,
+    "url": "https://developers.cloudflare.com/kv/platform/pricing/"
+  },
+  {
+    "id": "doc-030",
+    "title": "Using KV for Session Storage",
+    "content": "KV is well-suited for storing user session tokens due to its global low-latency reads and TTL support. Store sessions as `session:<token>` with user data as JSON and set an expiration matching the session duration. On each request, read the session key, validate it, and optionally refresh its TTL to implement sliding sessions.",
+    "category": "cloudflare-kv",
+    "tags": ["kv", "sessions", "auth", "use-case"],
+    "popularity_score": 74,
+    "url": "https://developers.cloudflare.com/kv/examples/cache-using-fetch/"
+  },
+  {
+    "id": "doc-031",
+    "title": "What is Cloudflare Vectorize?",
+    "content": "Cloudflare Vectorize is a vector database designed to work natively with Workers and Workers AI. It enables semantic search by storing and querying high-dimensional vector embeddings. Vectorize supports approximate nearest-neighbor (ANN) search and is optimized for RAG (Retrieval-Augmented Generation) pipelines running at the edge.",
+    "category": "vectorize",
+    "tags": ["vectorize", "vector-database", "embeddings", "semantic-search"],
+    "popularity_score": 89,
+    "url": "https://developers.cloudflare.com/vectorize/"
+  },
+  {
+    "id": "doc-032",
+    "title": "Creating a Vectorize Index",
+    "content": "Create a Vectorize index with `wrangler vectorize create <index-name> --dimensions=<N> --metric=<metric>`. The `--dimensions` must match your embedding model's output size (e.g., 768 for `bge-base-en-v1.5`, 1024 for `bge-m3`). The `--metric` can be `cosine`, `euclidean`, or `dot-product`.",
+    "category": "vectorize",
+    "tags": ["vectorize", "create-index", "dimensions", "metric"],
+    "popularity_score": 84,
+    "url": "https://developers.cloudflare.com/vectorize/get-started/intro/"
+  },
+  {
+    "id": "doc-033",
+    "title": "Inserting Vectors into Vectorize",
+    "content": "Insert vectors with `env.VECTORIZE.upsert([{ id, values, namespace, metadata }])`. The `id` is a unique string, `values` is the float array from your embedding model, and `metadata` is optional JSON for filtering. Upsert will create or replace vectors by ID. Batch upserts can contain up to 1,000 vectors.",
+    "category": "vectorize",
+    "tags": ["vectorize", "upsert", "insert", "vectors"],
+    "popularity_score": 86,
+    "url": "https://developers.cloudflare.com/vectorize/reference/client-api/#insert-vectors"
+  },
+  {
+    "id": "doc-034",
+    "title": "Querying Vectors for Similarity Search",
+    "content": "Query a Vectorize index with `env.VECTORIZE.query(vector, { topK: 10 })`, where `vector` is your query embedding. The result contains matches sorted by similarity score with their IDs and optional metadata. Use `topK` to control how many nearest neighbors to return. Query latency is typically under 100ms.",
+    "category": "vectorize",
+    "tags": ["vectorize", "query", "similarity-search", "topK"],
+    "popularity_score": 91,
+    "url": "https://developers.cloudflare.com/vectorize/reference/client-api/#query-vectors"
+  },
+  {
+    "id": "doc-035",
+    "title": "Vectorize Metadata Filtering",
+    "content": "Vectorize supports pre-filtering queries by metadata using a filter object: `{ filter: { category: { '$eq': 'docs' } } }`. Metadata filters reduce the search space before ANN search, improving both relevance and performance. Supported operators include `$eq`, `$ne`, `$in`, `$nin`, `$lt`, `$lte`, `$gt`, `$gte`.",
+    "category": "vectorize",
+    "tags": ["vectorize", "metadata-filtering", "filter", "query"],
+    "popularity_score": 81,
+    "url": "https://developers.cloudflare.com/vectorize/reference/metadata-filtering/"
+  },
+  {
+    "id": "doc-036",
+    "title": "Vectorize Namespaces",
+    "content": "Vectorize supports namespaces to partition vectors within a single index. When upserting, set the `namespace` field on each vector. When querying, pass `{ namespace: 'my-namespace' }` to restrict results to that partition. Namespaces are useful for multi-tenant applications where each tenant's vectors should be isolated.",
+    "category": "vectorize",
+    "tags": ["vectorize", "namespaces", "multi-tenant", "partitioning"],
+    "popularity_score": 66,
+    "url": "https://developers.cloudflare.com/vectorize/reference/client-api/"
+  },
+  {
+    "id": "doc-037",
+    "title": "Vectorize Index Limits and Capacity",
+    "content": "Each Vectorize index supports up to 5 million vectors with up to 1,536 dimensions. You can create up to 100 indexes per account. The maximum metadata size per vector is 10 KB. For RAG workloads, Vectorize supports the common embedding sizes from models like OpenAI text-embedding-ada-002 (1536d) and Cloudflare's bge-m3 (1024d).",
+    "category": "vectorize",
+    "tags": ["vectorize", "limits", "capacity", "dimensions"],
+    "popularity_score": 72,
+    "url": "https://developers.cloudflare.com/vectorize/platform/limits/"
+  },
+  {
+    "id": "doc-038",
+    "title": "Building a RAG Pipeline with Vectorize and Workers AI",
+    "content": "A Retrieval-Augmented Generation pipeline with Cloudflare uses Workers AI to generate embeddings, Vectorize to find relevant documents, and an LLM to synthesize the answer. The typical flow is: embed the query → query Vectorize for top-K matches → fetch document text → construct a prompt → call the LLM → return the response.",
+    "category": "vectorize",
+    "tags": ["vectorize", "rag", "workers-ai", "llm"],
+    "popularity_score": 93,
+    "url": "https://developers.cloudflare.com/vectorize/reference/what-is-a-vector-database/"
+  },
+  {
+    "id": "doc-039",
+    "title": "Vectorize Binding in wrangler.toml",
+    "content": "Bind a Vectorize index to a Worker under `[[vectorize]]` in `wrangler.toml` with `binding` and `index_name` fields. Access it via `env.<BINDING_NAME>` in your Worker code. During local development, Vectorize operations are proxied to the remote index — there is no local simulation.",
+    "category": "vectorize",
+    "tags": ["vectorize", "binding", "wrangler.toml", "configuration"],
+    "popularity_score": 77,
+    "url": "https://developers.cloudflare.com/vectorize/get-started/intro/#4-bind-your-index-to-a-worker"
+  },
+  {
+    "id": "doc-040",
+    "title": "Vectorize getByIds API",
+    "content": "Retrieve specific vectors by their IDs using `env.VECTORIZE.getByIds(['id1', 'id2'])`. This returns the stored vector values and metadata for each requested ID. It is useful for re-fetching vectors after a query to verify stored values or to build hybrid retrieval pipelines combining Vectorize with D1.",
+    "category": "vectorize",
+    "tags": ["vectorize", "getByIds", "retrieval", "api"],
+    "popularity_score": 58,
+    "url": "https://developers.cloudflare.com/vectorize/reference/client-api/#get-vectors-by-id"
+  },
+  {
+    "id": "doc-041",
+    "title": "What is Workers AI?",
+    "content": "Workers AI is Cloudflare's AI inference platform, allowing you to run machine learning models directly within Cloudflare Workers. It provides access to a curated catalog of open-source models for text generation, embeddings, image classification, speech recognition, and more — all without managing GPU infrastructure.",
+    "category": "workers-ai",
+    "tags": ["workers-ai", "ai", "inference", "ml"],
+    "popularity_score": 96,
+    "url": "https://developers.cloudflare.com/workers-ai/"
+  },
+  {
+    "id": "doc-042",
+    "title": "The AI Binding in Workers",
+    "content": "Access Workers AI via the `env.AI` binding, configured in `wrangler.toml` with `[ai] binding = 'AI'`. Call `env.AI.run('@cf/model-name', input)` to run inference. The binding handles authentication, request routing to GPU workers, and response streaming automatically. No API keys are required — billing is tied to your Cloudflare account.",
+    "category": "workers-ai",
+    "tags": ["workers-ai", "ai-binding", "configuration", "wrangler"],
+    "popularity_score": 91,
+    "url": "https://developers.cloudflare.com/workers-ai/get-started/workers-wrangler/"
+  },
+  {
+    "id": "doc-043",
+    "title": "Text Generation with Workers AI",
+    "content": "Run text generation with `env.AI.run('@cf/meta/llama-3.1-8b-instruct', { messages: [{ role: 'user', content: 'Hello' }] })`. Workers AI supports the OpenAI-compatible chat messages format. Enable streaming by passing `{ stream: true }` to get a `ReadableStream` of Server-Sent Events for real-time output.",
+    "category": "workers-ai",
+    "tags": ["workers-ai", "text-generation", "llm", "streaming"],
+    "popularity_score": 94,
+    "url": "https://developers.cloudflare.com/workers-ai/models/text-generation/"
+    },
+  {
+    "id": "doc-044",
+    "title": "Generating Embeddings with Workers AI",
+    "content": "Generate text embeddings using `env.AI.run('@cf/baai/bge-base-en-v1.5', { text: ['your text here'] })`. The result contains a `data` array with one float array per input string. Use these embeddings as inputs to Vectorize for semantic search. The `bge-m3` model supports multilingual inputs and produces 1024-dimensional vectors.",
+    "category": "workers-ai",
+    "tags": ["workers-ai", "embeddings", "bge", "vectorize"],
+    "popularity_score": 92,
+    "url": "https://developers.cloudflare.com/workers-ai/models/text-embeddings/"
+  },
+  {
+    "id": "doc-045",
+    "title": "Available AI Models Catalog",
+    "content": "Workers AI provides dozens of open-source models including Llama 3.1 (8B and 70B), Mistral 7B, Gemma 3 (12B), Stable Diffusion XL, Whisper for speech-to-text, and various embedding models. Models are versioned and Cloudflare maintains them — you always get the latest stable weights without manual updates.",
+    "category": "workers-ai",
+    "tags": ["workers-ai", "models", "catalog", "llama", "mistral"],
+    "popularity_score": 88,
+    "url": "https://developers.cloudflare.com/workers-ai/models/"
+  },
+  {
+    "id": "doc-046",
+    "title": "Workers AI Image Generation Models",
+    "content": "Generate images with Stable Diffusion using `env.AI.run('@cf/stabilityai/stable-diffusion-xl-base-1.0', { prompt: 'a mountain at sunset' })`. The model returns raw PNG bytes that can be returned directly as a `Response` with `Content-Type: image/png`. Image generation supports negative prompts and custom dimensions.",
+    "category": "workers-ai",
+    "tags": ["workers-ai", "image-generation", "stable-diffusion", "sdxl"],
+    "popularity_score": 75,
+    "url": "https://developers.cloudflare.com/workers-ai/models/text-to-image/"
+  },
+  {
+    "id": "doc-047",
+    "title": "Workers AI Token Limits and Rate Limits",
+    "content": "Workers AI enforces per-model token limits: most LLMs support up to 8,192 input tokens and 2,048 output tokens per request. There are also account-level rate limits based on your plan tier. Monitor usage in the Cloudflare dashboard under Workers AI Analytics, which shows requests, tokens, and latency by model.",
+    "category": "workers-ai",
+    "tags": ["workers-ai", "limits", "tokens", "rate-limiting"],
+    "popularity_score": 78,
+    "url": "https://developers.cloudflare.com/workers-ai/platform/limits/"
+  },
+  {
+    "id": "doc-048",
+    "title": "Workers AI Gateway Integration",
+    "content": "Cloudflare AI Gateway provides request logging, caching, rate limiting, and fallback routing for Workers AI calls. Route requests through the gateway by using the AI Gateway endpoint instead of the direct Workers AI binding. AI Gateway supports multiple providers including OpenAI, Anthropic, and Workers AI in a unified interface.",
+    "category": "workers-ai",
+    "tags": ["workers-ai", "ai-gateway", "caching", "logging"],
+    "popularity_score": 73,
+    "url": "https://developers.cloudflare.com/ai-gateway/"
+  },
+  {
+    "id": "doc-049",
+    "title": "Workers AI Speech Recognition with Whisper",
+    "content": "Transcribe audio with `env.AI.run('@cf/openai/whisper', { audio: audioArrayBuffer })`. Whisper accepts audio as an `ArrayBuffer` or `Float32Array` and returns transcribed text with optional timestamps. It supports dozens of languages and automatically detects the input language.",
+    "category": "workers-ai",
+    "tags": ["workers-ai", "whisper", "speech-to-text", "audio"],
+    "popularity_score": 67,
+    "url": "https://developers.cloudflare.com/workers-ai/models/speech-recognition/"
+  },
+  {
+    "id": "doc-050",
+    "title": "System Prompts and RAG Prompting Best Practices",
+    "content": "For RAG pipelines with Workers AI, construct prompts with a system message defining the assistant's role and retrieved context, followed by the user's question. Limit retrieved context to 3-5 relevant chunks to stay within token limits. Instruct the model to cite its sources and answer only from the provided context to reduce hallucinations.",
+    "category": "workers-ai",
+    "tags": ["workers-ai", "prompting", "rag", "system-prompt"],
+    "popularity_score": 85,
+    "url": "https://developers.cloudflare.com/workers-ai/guides/prompting/"
+  }
+]
